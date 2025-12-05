@@ -143,14 +143,6 @@ class HDPAAF(BaseModel):
         self.GAT_EEG_layer2 = GraphAttentionLayer(5, 5)
         self.GAT_PPS_layer2 = GraphAttentionLayer(5, 5)
 
-        # self.GAT_EEG_layer3 = GraphAttentionLayer(5, 5)
-        # self.GAT_PPS_layer3 = GraphAttentionLayer(5, 5)
-
-        # self.GAT_EEG_layer4 = GraphAttentionLayer(5, 5)
-        # self.GAT_PPS_layer4 = GraphAttentionLayer(5, 5)
-
-        # self.GAT_EEG_layer5 = GraphAttentionLayer(5, 5)
-        # self.GAT_PPS_layer5 = GraphAttentionLayer(5, 5)
 
     # @timer_wrap
     def forward(self, x: torch.Tensor):
@@ -164,14 +156,10 @@ class HDPAAF(BaseModel):
 
         eeg_embed = self.forward_embed_EEG(eeg)
         ecg_embed = self.forward_embed_PPS(ecg)
-        # print(eeg_embed.shape)
-        # print(ecg_embed.shape)
+
         eeg_gat_1, ecg_gat_1 = self.forward_GDF_layer1(torch.squeeze(eeg_embed), torch.squeeze(ecg_embed))
-        # eeg_gat_1, ecg_gat_1 = self.forward_GDF_layer1(torch.squeeze(eeg_embed, dim=-1), torch.squeeze(ecg_embed, dim=-1))
         eeg_gat_2, ecg_gat_2 = self.forward_GDF_layer2(eeg_gat_1, ecg_gat_1)
-        # eeg_gat_3, ecg_gat_3 = self.forward_GDF_layer3(eeg_gat_2, ecg_gat_2)
-        # eeg_gat_4, ecg_gat_4 = self.forward_GDF_layer4(eeg_gat_3, ecg_gat_3)
-        # eeg_gat_5, ecg_gat_5 = self.forward_GDF_layer5(eeg_gat_4, ecg_gat_4)
+
 
         multilevel_eeg = torch.mean(torch.concat((torch.unsqueeze(torch.squeeze(eeg_embed), dim=1), torch.unsqueeze(eeg_gat_1, dim=1),
                                                   torch.unsqueeze(eeg_gat_2, dim=1)), dim=1), dim=1)
@@ -179,13 +167,6 @@ class HDPAAF(BaseModel):
         multilevel_pps = torch.mean(torch.concat((torch.unsqueeze(torch.squeeze(ecg_embed), dim=1),torch.unsqueeze(ecg_gat_1, dim=1),
                                                   torch.unsqueeze(ecg_gat_2, dim=1)), dim=1), dim=1)
 
-        # multilevel_eeg = torch.mean(
-        #     torch.concat((torch.unsqueeze(torch.squeeze(eeg_embed, dim=-1), dim=1), torch.unsqueeze(eeg_gat_1, dim=1),
-        #                   torch.unsqueeze(eeg_gat_2, dim=1)), dim=1), dim=1)
-        #
-        # multilevel_pps = torch.mean(
-        #     torch.concat((torch.unsqueeze(torch.squeeze(ecg_embed, dim=-1), dim=1), torch.unsqueeze(ecg_gat_1, dim=1),
-        #                   torch.unsqueeze(ecg_gat_2, dim=1)), dim=1), dim=1)
         # (bs, ch, fre) = (64, ch, 5)
         # (x_in_q, x_in_k, x_in_v)
         eeg_pool_embed = torch.unsqueeze(torch.mean(multilevel_eeg, dim=1), dim=1)
@@ -257,18 +238,3 @@ class HDPAAF(BaseModel):
         eeg_bn_ = self.GAT_EEG_layer2(eeg_embed)
         pps_bn_ = self.GAT_PPS_layer2(pps_embed)
         return eeg_bn_, pps_bn_
-
-    # def forward_GDF_layer3(self, eeg_embed, pps_embed):
-    #     eeg_bn_ = self.GAT_EEG_layer3(eeg_embed)
-    #     pps_bn_ = self.GAT_PPS_layer3(pps_embed)
-    #     return eeg_bn_, pps_bn_
-
-    # def forward_GDF_layer4(self, eeg_embed, pps_embed):
-    #     eeg_bn_ = self.GAT_EEG_layer4(eeg_embed)
-    #     pps_bn_ = self.GAT_PPS_layer4(pps_embed)
-    #     return eeg_bn_, pps_bn_
-
-    # def forward_GDF_layer5(self, eeg_embed, pps_embed):
-    #     eeg_bn_ = self.GAT_EEG_layer5(eeg_embed)
-    #     pps_bn_ = self.GAT_PPS_layer5(pps_embed)
-    #     return eeg_bn_, pps_bn_
