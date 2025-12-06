@@ -50,7 +50,7 @@ class CrossValidation:
         save_path = os.getcwd()
         sub_code = 'sub' + str(sub) + '.hdf'
         if self.args.LDS:
-            path = osp.join('./DDS_{}'.format(self.args.label_type), sub_code)
+            path = osp.join('./DES_{}'.format(self.args.label_type), sub_code)
 
         print(path)
         dataset = h5py.File(path, 'r')
