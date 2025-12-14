@@ -1,6 +1,9 @@
-# HDPAAF
+## HDPAAF
 The DES features are available at the link below:
 website: https://pan.baidu.com/s/1d7LljCH-YRaZLe-QDnsLIA
 password: zzki
 
-The raw data of each datatset can be download in the following link.
+# The raw data of each datatset can be download in the following link.
+DEAP: http://www.eecs.qmul.ac.uk/mmv/datasets/deap/
+DREAMER: https://zenodo.org/records/546113
+PhyMER: https://sites.google.com/view/phymer-dataset
