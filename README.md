@@ -7,3 +7,7 @@ password: zzki
 DEAP: http://www.eecs.qmul.ac.uk/mmv/datasets/deap/ <br>
 DREAMER: https://zenodo.org/records/546113 <br>
 PhyMER: https://sites.google.com/view/phymer-dataset
+
+## Usage
+download the DES feature
+run: python main-MM.py
